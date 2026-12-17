@@ -1,0 +1,5 @@
+**/node_modules/
+
+# Environment variables (Gateway aur sabhi services ke liye)
+**/.env
+.env
