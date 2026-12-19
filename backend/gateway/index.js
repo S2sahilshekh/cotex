@@ -2,12 +2,23 @@ import express from "express"
 import dotenv from "dotenv"
 import proxy from "express-http-proxy"
 dotenv.config()
+import cors from "cors"
+import cookieParser from "cookie-parser"
+import protect from "./middleware/auth.middleware.js"
+import getCurrentUser from "./controller/user.controller.js"
 
 const port = process.env.PORT
 
 const app = express()
+app.use(cors({
+    origin:process.env.FRONTED_URL,
+    credentials:true
+}))
 
-app.use("/auth",proxy(process.env.AUTH_SERVICE))
+app.use(cookieParser())
+
+app.use("/api/auth",proxy(process.env.AUTH_SERVICE))
+app.get("/api/me",protect,getCurrentUser)
 
 app.get("/",(req,res) =>{
     res.json({message : "hello from gateway"})
