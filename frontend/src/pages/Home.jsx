@@ -3,14 +3,19 @@ import { auth, googleProvider } from '../../utils/firebase'
 import api from '../../utils/axios'
 import React from 'react';
 import { FcGoogle } from 'react-icons/fc';
+import { useDispatch, useSelector } from 'react-redux';
+import { setUserdata } from '../redux/userSlice';
 
 
 const Home = () => {
 
+  const {userData} = useSelector(state=>state.user)
+  const dispatch = useDispatch()
+
     const handleLogin = async(token)=>{
     try {
       const {data} = await api.post("/api/auth/login",{token})
-      console.log(data)
+      dispatch(setUserdata(data))
     } catch (error) {
       console.log(error)
       
@@ -27,7 +32,7 @@ const googleLogin = async()=>{
 
   return (
     <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur'>
-      <div className='w-[340px] bg-[#13151c] border border-white/[0.08] rounded-2xl p-7 flex flex-col gap-5'>
+      {!userData &&  <div className='w-[340px] bg-[#13151c] border border-white/[0.08] rounded-2xl p-7 flex flex-col gap-5'>
         
         <div className='flex flex-col gap-1'>
           <h2 className='text-[17px] font-semibold text-slate-100 tracking-tight'>
@@ -44,6 +49,8 @@ const googleLogin = async()=>{
         </button>
 
       </div>
+      }
+      
     </div>
   );
 }
