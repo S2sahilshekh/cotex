@@ -3,3 +3,6 @@
 # Environment variables (Gateway aur sabhi services ke liye)
 **/.env
 .env
+
+backend/services/auth/serviceAccountKey.json
+**/serviceAccountKey.json
