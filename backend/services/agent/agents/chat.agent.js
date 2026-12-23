@@ -2,7 +2,7 @@ import { getModel } from "../config/llmModels"
 
 export const chatAgent = async(state)=>{
     const llm = await getModel("chat")
-    const prompt = "you are CotexAI, an intelligent AI assistant"
+    const systemPrompt = "you are CotexAI, an intelligent AI assistant"
     const response = await llm.invoke([
         {
             "role":"system",
