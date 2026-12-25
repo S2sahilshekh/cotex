@@ -5,52 +5,58 @@ import React from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { useDispatch, useSelector } from 'react-redux';
 import { setUserdata } from '../redux/userSlice';
+import SideBar from '../components/SideBar';
+import ChatArea from '../components/ChatArea';
+import Artifact from '../components/Artifact';
 
 
 const Home = () => {
 
-  const {userData} = useSelector(state=>state.user)
+  const { userData } = useSelector(state => state.user)
   const dispatch = useDispatch()
 
-    const handleLogin = async(token)=>{
+  const handleLogin = async (token) => {
     try {
-      const {data} = await api.post("/api/auth/login",{token})
+      const { data } = await api.post("/api/auth/login", { token })
       dispatch(setUserdata(data))
     } catch (error) {
       console.log(error)
-      
+
     }
   }
 
-const googleLogin = async()=>{
-  const data = await signInWithPopup(auth,googleProvider)
-  const token = await data.user.getIdToken()
-  console.log(token)
-  await handleLogin(token)
-  console.log(data);
-}
+  const googleLogin = async () => {
+    const data = await signInWithPopup(auth, googleProvider)
+    const token = await data.user.getIdToken()
+    console.log(token)
+    await handleLogin(token)
+    console.log(data);
+  }
 
   return (
-    <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur'>
-      {!userData &&  <div className='w-[340px] bg-[#13151c] border border-white/[0.08] rounded-2xl p-7 flex flex-col gap-5'>
-        
-        <div className='flex flex-col gap-1'>
-          <h2 className='text-[17px] font-semibold text-slate-100 tracking-tight'>
-            Welcome to CortexAI
-          </h2>
-          <p className='text-[13px] text-slate-500'>
-            Please login to continue using the app.
-          </p>
+    <div className='fixed inset-0 z-50 flex text-white bg-black/60 backdrop-blur'>
+      <SideBar />
+      <ChatArea />
+      <Artifact />
+      {!userData && (
+        <div className='fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[340px] bg-[#13151c] items-center justify-center border border-white/[0.08] rounded-2xl p-7 flex flex-col gap-5'>
+          <div className='flex flex-col gap-1'>
+            <h2 className='text-[17px] font-semibold text-slate-100 tracking-tight'>
+              Welcome to CortexAI
+            </h2>
+            <p className='text-[13px] text-slate-500'>
+              Please login to continue using the app.
+            </p>
+          </div>
+          <button
+            onClick={googleLogin}
+            className='w-full flex items-center justify-center gap-3 py-[11px] rounded-xl text-sm font-medium text-black bg-white hover:bg-gray-200 transition-all duration-150 cursor-pointer'
+          >
+            <FcGoogle size={15} className="text-black/60" />
+            Continue With Google
+          </button>
         </div>
-
-        <button onClick={googleLogin} className='w-full flex items-center justify-center gap-3 py-[11px] rounded-xl text-sm font-medium text-black bg-white hover:bg-gray-200 transition-all duration-150 cursor-pointer'>
-          <FcGoogle size={15} className="text-black/60" />
-          Continue With Google
-        </button>
-
-      </div>
-      }
-      
+      )}
     </div>
   );
 }
