@@ -9,7 +9,6 @@ import SideBar from '../components/SideBar';
 import ChatArea from '../components/ChatArea';
 import Artifact from '../components/Artifact';
 
-
 const Home = () => {
 
   const { userData } = useSelector(state => state.user)
@@ -21,7 +20,6 @@ const Home = () => {
       dispatch(setUserdata(data))
     } catch (error) {
       console.log(error)
-
     }
   }
 
@@ -34,27 +32,29 @@ const Home = () => {
   }
 
   return (
-    <div className='fixed inset-0 z-50 flex text-white bg-black/60 backdrop-blur'>
+    <div className='flex h-screen w-screen overflow-hidden bg-[#0d0f14] text-white'>
       <SideBar />
       <ChatArea />
       <Artifact />
       {!userData && (
-        <div className='fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[340px] bg-[#13151c] items-center justify-center border border-white/[0.08] rounded-2xl p-7 flex flex-col gap-5'>
-          <div className='flex flex-col gap-1'>
-            <h2 className='text-[17px] font-semibold text-slate-100 tracking-tight'>
-              Welcome to CortexAI
-            </h2>
-            <p className='text-[13px] text-slate-500'>
-              Please login to continue using the app.
-            </p>
+        <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur'>
+          <div className='w-[340px] bg-[#13151c] items-center justify-center border border-white/[0.08] rounded-2xl p-7 flex flex-col gap-5'>
+            <div className='flex flex-col gap-1'>
+              <h2 className='text-[17px] font-semibold text-slate-100 tracking-tight'>
+                Welcome to CortexAI
+              </h2>
+              <p className='text-[13px] text-slate-500'>
+                Please login to continue using the app.
+              </p>
+            </div>
+            <button
+              onClick={googleLogin}
+              className='w-full flex items-center justify-center gap-3 py-[11px] rounded-xl text-sm font-medium text-black bg-white hover:bg-gray-200 transition-all duration-150 cursor-pointer'
+            >
+              <FcGoogle size={15} className="text-black/60" />
+              Continue With Google
+            </button>
           </div>
-          <button
-            onClick={googleLogin}
-            className='w-full flex items-center justify-center gap-3 py-[11px] rounded-xl text-sm font-medium text-black bg-white hover:bg-gray-200 transition-all duration-150 cursor-pointer'
-          >
-            <FcGoogle size={15} className="text-black/60" />
-            Continue With Google
-          </button>
         </div>
       )}
     </div>

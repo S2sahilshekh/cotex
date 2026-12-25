@@ -3,7 +3,7 @@ import { PanelLeftIcon, PenSquare, Plus, MessageSquare, User, LogOut, Coins, Pan
 import { getConversation } from '../features/getConversation'
 import { useDispatch, useSelector } from 'react-redux'
 import { addConversation, setConversations, setSelectedConversation } from '../redux/conversationSlice'
-import { createConversation } from '../features/createConversation'
+import createConversation from '../features/createConversation'
 import logout from '../features/logout'
 import { setUserdata } from '../redux/userSlice'
 
@@ -87,7 +87,7 @@ const SideBar = () => {
 
 
     return (
-        <div className='fixed lg:static insert-y-0 left-0 z-0 w-[270px] h-screen shrink-0 bg-[#0d0f14] border-white/[0.06]'>
+        <div className='fixed lg:static inset-y-0 left-0 z-0 w-[270px] h-screen shrink-0 bg-[#0d0f14] border-r border-white/[0.06]'>
             <div className='flex flex-col h-full'>
 
                 {/* Header of Size Bar */}
@@ -153,7 +153,7 @@ const SideBar = () => {
                 </div>
 
                 {/* header and profole section  */}
-                <div className='mx-2.5 h-px bg-white/[0.6]' />
+                <div className='mx-2.5 h-px bg-white/[0.06]' />
                 <div className='px-3.5 py-3.5'>
                     {userData ? (
                         <div className='flex items-center gap-2.5 cursor-pointer rounded-xl px-3 py-2.5 hover:bg-white/[0.05] transition-colors duration-150'>

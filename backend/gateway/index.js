@@ -12,6 +12,7 @@ import morgan from "morgan"
 const port = process.env.PORT
 
 const app = express()
+app.use(express.json())
 app.use(cors({
     origin:process.env.FRONTED_URL,
     credentials:true
