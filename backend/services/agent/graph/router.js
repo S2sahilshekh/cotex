@@ -1,6 +1,6 @@
 import { getModel } from "../config/llmModels.js"
 
-export const router = async(params)=>{
+export const router = async(state)=>{
     const llm = await getModel("routes")
     const prompt = `you are an agent router.
     
@@ -54,7 +54,7 @@ export const router = async(params)=>{
    coding
    pdf
    ppt
-   vision
+   imageGen
 
    User query:
    ${state.prompt}`

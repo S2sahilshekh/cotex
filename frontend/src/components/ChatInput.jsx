@@ -1,19 +1,44 @@
 import { Mic, Paperclip, Send } from 'lucide-react'
 import React, { useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import sendMessage from '../features/sendMessage'
+import createConversation from '../features/createConversation'
+import { addConversation, setSelectedConversation } from '../redux/conversationSlice'
+import { addMessage } from '../redux/messageSlice'
 
 function ChatInput() {
     const [value, setValue] = useState("")
+    const dispatch = useDispatch()
     const { selectedConversation } = useSelector(state => state.conversation)
-    console.log(selectedConversation)
 
+
+    // const handleSendMessage = async () => {
+    //     const prompt = value.trim()
+    //     if (!prompt) return
+
+    //     let conversationId = selectedConversation?._id
+    //     if (!conversationId) {
+    //         const newConversation = await createConversation()
+    //         if (!newConversation?._id) return
+    //         dispatch(addConversation(newConversation))
+    //         dispatch(setSelectedConversation(newConversation))
+    //         conversationId = newConversation._id
+    //     }
+
+    //     const payload = {
+    //         prompt,
+    //         conversationId
+    //     }
     const handleSendMessage = async () => {
         const payload = {
-            prompt: value.trim(),
-            conversationId: selectedConversation?._id
+            prompt: value.trim(), conversationId: selectedConversation?._id
         }
+
+
+        dispatch(addMessage({ role: "user", content: value.trim() }))
+        setValue("")
         const data = await sendMessage(payload)
+        dispatch(addMessage({ role: "assistant", content: data }))
         console.log(data)
     }
 
@@ -23,7 +48,7 @@ function ChatInput() {
                 <textarea
                     placeholder='Ask Anything...'
                     onChange={(e) => setValue(e.target.value)}
-                    value={value.trim()}
+                    value={value}
                     className="w-full bg-transparent outline-none resize-none text-[14px] text-slate-200 placeholder:text-slate-600 leading-relaxed [scrollbar-width:none] [&::-webkit-scrollbar]:hidden disabled:opacity-50"
                     rows={3}
                 />

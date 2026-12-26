@@ -12,8 +12,8 @@ const ChatArea = () => {
     const dispatch = useDispatch()
     useEffect(() => {
         const getMsg = async () => {
-            if (selectedConversation) {
-                const data = await getMessages(selectedConversation?._id)
+            if (selectedConversation?._id) {
+                const data = await getMessages(selectedConversation._id)
                 dispatch(setMessages(data))
             }
         }

@@ -14,8 +14,8 @@ const gemini = new ChatGoogleGenerativeAI({
 export const getModel = (agent)=>{
     switch (agent) {
         case "coding":
-            return "gemini";
+            return gemini;
         default:
-            return "groq";
+            return groq;
     }
 }

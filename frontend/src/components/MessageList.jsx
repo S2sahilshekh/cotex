@@ -26,11 +26,11 @@ const MessageList = () => {
                 </div>
             ) :
                 <div>
-                    {messages.map((msg, i) => {
-                        <div>
+                    {messages?.map((msg, i) => (
+                        <div className='text-white'>
                             <MessageBubble role={msg?.role} content={msg?.content} />
                         </div>
-                    })}
+                    ))}
                 </div>
             }
         </div>

@@ -26,7 +26,10 @@ const SideBar = () => {
 
     const handleCreateConversation = async () => {
         const data = await createConversation()
-        dispatch(addConversation(data))
+        if (data?._id) {
+            dispatch(addConversation(data))
+            dispatch(setSelectedConversation(data))
+        }
     }
 
 
@@ -48,7 +51,7 @@ const SideBar = () => {
 
                 <div className='flex-1 overflow-y-auto px-2.5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
                     {conversations.map((conv, i) => {
-                        const isActive = selectedConversation?._id == conv?._id
+                        const isActive = Boolean(selectedConversation?._id && selectedConversation._id == conv?._id)
                         return (
                             <div
                                 onClick={() => dispatch(setSelectedConversation(conv))}
@@ -131,7 +134,7 @@ const SideBar = () => {
                 {/* list of all conversations */}
                 <div className='flex-1 overflow-y-auto px-2.5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
                     {conversations.map((conv, i) => {
-                        const isActive = selectedConversation?._id == conv?._id
+                        const isActive = Boolean(selectedConversation?._id && selectedConversation._id == conv?._id)
                         return (
                             <div
                                 onClick={() => dispatch(setSelectedConversation(conv))}

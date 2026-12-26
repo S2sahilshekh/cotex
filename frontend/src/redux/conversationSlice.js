@@ -14,10 +14,15 @@ const conversationSlice = createSlice({
             : action.payload?.message || []                              //AI
         },
         addConversation:(state,action)=>{
-            state.conversations.unshift(action.payload)
+            const conv = action.payload?.message ?? action.payload
+            if (conv?._id) {
+                state.conversations.unshift(conv)
+            }
         },
         setSelectedConversation:(state,action)=>{
-            state.selectedConversation=action.payload
+            state.selectedConversation = action.payload
+                ? (action.payload?.message ?? action.payload)
+                : null
         }
 
     }
