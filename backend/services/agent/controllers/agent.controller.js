@@ -1,7 +1,8 @@
-import { Graph } from "@langchain/langgraph"
+
 import { graph } from "../graph/graph.js"
 import axios from 'axios'
 import { addMessage } from "../config/memory.js"
+
 
 export const agent = async (req, res) => {
     try {
@@ -12,7 +13,7 @@ export const agent = async (req, res) => {
         //     return res.status(400).json({ message: "conversationId and prompt are required" })
         // }
 
-        await addMessage(conversationId, "user", prompt)
+        // await redis.del(`messages-${conversationId}`)
 
         await axios.post(`${process.env.CHAT_SERVICE}/save-message`, {
             conversationId, role: "user", content: prompt
@@ -23,6 +24,7 @@ export const agent = async (req, res) => {
             conversationId
         })
 
+        await addMessage(conversationId, "user", prompt)
         const response = result.aiResponse
 
         await addMessage(conversationId, "assistant", response)

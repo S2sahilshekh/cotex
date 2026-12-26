@@ -3,8 +3,9 @@ import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import sendMessage from '../features/sendMessage'
 import createConversation from '../features/createConversation'
-import { addConversation, setSelectedConversation } from '../redux/conversationSlice'
+import { addConversation, setConvTitle, setSelectedConversation } from '../redux/conversationSlice'
 import { addMessage } from '../redux/messageSlice'
+import { updateConversation } from '../features/updateConversation'
 
 function ChatInput() {
     const [value, setValue] = useState("")
@@ -29,9 +30,23 @@ function ChatInput() {
     //         prompt,
     //         conversationId
     //     }
+
     const handleSendMessage = async () => {
+
+        let conversation = selectedConversation
+        if (!conversation) {
+            const newConverstn = await createConversation()
+            dispatch(addConversation(newConverstn))
+            dispatch(setSelectedConversation(newConverstn))
+            conversation = newConverstn
+        }
+
+        if (conversation.title == "New Chat") {
+            await updateConversation({ id: conversation?._id, title: value.trim() })
+            dispatch(setConvTitle({ conversationId: conversation?._id, title: value.trim() }))
+        }
         const payload = {
-            prompt: value.trim(), conversationId: selectedConversation?._id
+            prompt: value.trim(), conversationId: conversation?._id
         }
 
 
